@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Shield shadow -->
+    <path android:fillColor="#061A16"
+        android:pathData="M54,25 L78,33 V55 C78,72 67,83 54,89 C41,83 30,72 30,55 V33 Z" />
+    <!-- Emerald shield -->
+    <path android:fillColor="#10B981"
+        android:pathData="M54,22 L76,30 V53 C76,69 66,80 54,86 C42,80 32,69 32,53 V30 Z" />
+    <!-- Shield highlight -->
+    <path android:fillColor="#34D399"
+        android:pathData="M54,22 L76,30 V53 C76,61 73,68 69,73 C71,64 71,55 71,47 L71,33 L54,27 Z" />
+    <!-- Inner dark plate for key contrast -->
+    <path android:fillColor="#064E3B"
+        android:pathData="M54,30 L70,35.5 V52.5 C70,64.5 62.5,73 54,77.5 C45.5,73 38,64.5 38,52.5 V35.5 Z" />
+    <!-- Golden key: bow -->
+    <path android:strokeColor="#F6C453" android:strokeWidth="4.2" android:fillColor="@android:color/transparent"
+        android:pathData="M54,38 m-6.5,0 a6.5,6.5 0 1,0 13,0 a6.5,6.5 0 1,0 -13,0" />
+    <!-- Golden key: shaft and teeth -->
+    <path android:strokeColor="#F6C453" android:strokeWidth="4.2" android:strokeLineCap="round"
+        android:pathData="M54,44.5 V68 M54,60 H61 M54,66 H59" />
+</vector>
