@@ -109,14 +109,22 @@ private fun IzinkanScreen() {
 
     fun refreshKernel() {
         scope.launch {
-            val c = withContext(Dispatchers.IO) { SrootBridge.count(context) }
-            kernelCount = c
-            if (c == null) {
-                val res = withContext(Dispatchers.IO) { SrootBridge.run(context, "--admin", "count") }
-                gateMessage = res.output
-            } else {
+            val uids = withContext(Dispatchers.IO) { SrootBridge.list(context) }
+            if (uids != null) {
+                kernelCount = uids.size
                 gateMessage = null
-                if (c == 0) granted.clear()
+                granted.clear()
+                granted.addAll(uids)
+            } else {
+                val c = withContext(Dispatchers.IO) { SrootBridge.count(context) }
+                kernelCount = c
+                if (c == null) {
+                    val res = withContext(Dispatchers.IO) { SrootBridge.run(context, "--admin", "count") }
+                    gateMessage = res.output
+                } else {
+                    gateMessage = null
+                    if (c == 0) granted.clear()
+                }
             }
         }
     }
@@ -480,10 +488,10 @@ private fun AboutTab() {
                     Text("Persyaratan kernel", color = Gold, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                     Spacer(Modifier.height(6.dp))
                     Text(
-                        "Gate kernel harus mengenali path native-lib com.izinkan.app " +
-                            "dan menyediakan operasi LIST agar tab Diizinkan menampilkan isi kernel secara " +
-                            "langsung (Build G). Pada kernel F2, aplikasi ini hanya membaca daftar app " +
-                            "dan menampilkan status gate.",
+                        "Build G mengenali path native-lib com.izinkan.app dan menyediakan operasi LIST, " +
+                            "sehingga tab Diizinkan membaca allowlist UID dari kernel secara langsung " +
+                            "(maks. 16 UID, kosong otomatis saat reboot). Pada kernel F2, aplikasi ini " +
+                            "hanya membaca daftar app dan menampilkan status gate.",
                         color = TextDim,
                         fontSize = 12.sp,
                         lineHeight = 18.sp,

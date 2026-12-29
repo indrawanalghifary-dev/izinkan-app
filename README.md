@@ -21,8 +21,9 @@ semua package yang berbagi UID itu ikut diizinkan.
 
 ## Persyaratan kernel
 Gate kernel harus mengenali path native-lib `/data/app/.../com.izinkan.app-.../lib/`
-(**Build G**). Pada kernel F2, aplikasi tetap bisa membaca daftar app dan
-menampilkan status gate, tetapi tombol izin ditolak `EPERM` sampai Build G dipasang.
+dan menyediakan admin-prctl `LIST=5` (**Build G**). Pada kernel F2, aplikasi tetap
+bisa membaca daftar app dan menampilkan status gate, tetapi tombol izin ditolak
+`EPERM` sampai Build G dipasang.
 
 ## Build & signing
 GitHub Actions (`.github/workflows/build.yml`) membangun APK release bertanda tangan

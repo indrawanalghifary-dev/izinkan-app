@@ -43,6 +43,17 @@ object SrootBridge {
             ?.toIntOrNull()
     }
 
+    /** Build G: returns the kernel's live allowlist (one UID per line).
+     * Returns null on older kernels that lack admin-prctl LIST. */
+    fun list(context: Context): List<Int>? {
+        val res = run(context, "--admin", "list")
+        if (!res.ok) return null
+        return res.output.lineSequence()
+            .map { it.trim() }
+            .mapNotNull { it.toIntOrNull() }
+            .toList()
+    }
+
     fun add(context: Context, uid: Int): BridgeResult = run(context, "--admin", "add", uid.toString())
 
     fun del(context: Context, uid: Int): BridgeResult = run(context, "--admin", "del", uid.toString())
