@@ -35,13 +35,16 @@ fun loadApps(context: Context): List<AppEntry> {
         val icon = runCatching { ai.loadUnbadgedIcon(pm) }
             .getOrDefault(pm.defaultActivityIcon)
         val systemFlag = ApplicationInfo.FLAG_SYSTEM or
-            ApplicationInfo.FLAG_PRIVILEGED or
-            ApplicationInfo.FLAG_VENDOR
+            ApplicationInfo.FLAG_UPDATED_SYSTEM_APP
+        val systemPath = ai.sourceDir?.let { path ->
+            listOf("/system/", "/vendor/", "/product/", "/system_ext/", "/apex/", "/odm/", "/oem/")
+                .any { path.startsWith(it) }
+        } == true
         AppEntry(
             uid = uid,
             label = label,
             packages = infos.map { it.packageName }.sorted(),
-            isSystem = (ai.flags and systemFlag) != 0,
+            isSystem = (ai.flags and systemFlag) != 0 || systemPath,
             icon = icon,
         )
     }.sortedWith(compareBy<AppEntry> { it.label.lowercase() }.thenBy { it.uid })
